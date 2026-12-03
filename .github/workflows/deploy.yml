@@ -65,10 +65,8 @@ jobs:
 
             docker pull "$IMAGE_SHA"
             docker network create agent-net 2>/dev/null || true
-            mkdir -p /opt/agent-rekrutacyjny/data /opt/agent-rekrutacyjny/backups
-            chown -R 10001:10001 /opt/agent-rekrutacyjny/data
-            touch /opt/agent-rekrutacyjny/.env
-            chmod 600 /opt/agent-rekrutacyjny/.env
+            # One-time setup (root): data/ owned by 10001 with facts.json, .env with mode 600. See README.
+            test -d /opt/agent-rekrutacyjny/data && test -s /opt/agent-rekrutacyjny/.env
 
             run_container() {
               local image="$1"

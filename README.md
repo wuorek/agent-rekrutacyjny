@@ -93,6 +93,19 @@ Gotowe przykłady wywołań `curl` oraz konfiguracji klienta MCP znajdują się 
 - **Nagłówki i prywatność:** per-żądaniowy `Content-Security-Policy` z `nonce` i `'strict-dynamic'`, brak CORS, parametryzowane zapytania SQL, hashowane HMAC-SHA256 adresy IP, brak danych osób trzecich w bazie faktów oraz 30-dniowa retencja logów rozmów.
 - **Utwardzony kontener Docker:** praca jako nieuprzywilejowany użytkownik (`UID 10001`), `--read-only`, `--tmpfs /tmp`, `--cap-drop ALL`, `no-new-privileges`, limit pamięci `512m`, bindowanie wyłącznie do `127.0.0.1:3003` za reverse proxy nginx z TLS i HSTS.
 
+## Wdrożenie (VPS)
+
+Push na `master` → CI (typy, lint, testy, build) → `deploy.yml` buduje obraz do GHCR i przez SSH podmienia kontener
+`agent-rekrutacyjny` (`127.0.0.1:3003`, `--read-only`, `--cap-drop ALL`, 512 MB). Jeśli `/api/ready` nie odpowie w 30 s,
+wraca poprzedni obraz. Jednorazowo (root) na serwerze:
+
+- `/opt/agent-rekrutacyjny/.env` (600) — zmienne jak w `.env.example`, `FACTS_PATH=/data/facts.json`,
+- `/opt/agent-rekrutacyjny/data/` (właściciel `10001`) z prawdziwą `facts.json` — baza faktów nie trafia do repo ani obrazu,
+- vhost nginx wg `deploy/nginx.conf` + certbot, cron z `scripts/backup.sh` (kopie SQLite, 14 dni).
+
+Zmiana faktów: podmiana `data/facts.json` na serwerze i `docker restart agent-rekrutacyjny` (bez nowego wdrożenia).
+Sekrety GitHub: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`; dla `eval.yml` także `EVAL_BASE_URL`, `EVAL_TOKEN`.
+
 ## Struktura katalogów
 
 ```text
