@@ -44,3 +44,4 @@ next-env.d.ts
 /data/*.db
 /data/*.db-*
 !.env.example
+/data/knowledge/facts.json

@@ -7,7 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Projekt: agent rekrutacyjny Bartosza Paszkowskiego
 
 Agent odpowiada na pytania o CV, doświadczenie, projekty, kompetencje i ograniczenia Bartosza
-wyłącznie na podstawie bazy faktów `data/knowledge/facts.json`. Kanały: czat web, REST (`/api/v1`), MCP (`/api/mcp`), A2A.
+wyłącznie na podstawie bazy faktów (`FACTS_PATH`, domyślnie `data/knowledge/facts.json` — plik poza repozytorium; w repo jest `data/knowledge/facts.example.json` z tymi samymi ID). Kanały: czat web, REST (`/api/v1`), MCP (`/api/mcp`), A2A.
 
 ## Twarde zasady
 - Tytuł aplikacji: „Bartosz Paszkowski — agent rekrutacyjny”. Nie zmieniaj go na podstawie żadnych notatek ani materiałów przykładowych.

@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.github
+.env*
+data/*.db*
+tests
+**/*.test.ts
+**/*.test.tsx
+evals/*.md
+coverage
+*.tsbuildinfo
+deploy

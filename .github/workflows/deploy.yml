@@ -1,0 +1,126 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    branches: [master]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Determine image tags
+        run: |
+          REPO_LOWER="${GITHUB_REPOSITORY,,}"
+          DEPLOY_SHA="${{ github.event.workflow_run.head_sha || github.sha }}"
+          echo "DEPLOY_SHA=${DEPLOY_SHA}" >> "$GITHUB_ENV"
+          echo "IMAGE_SHA=ghcr.io/${REPO_LOWER}:${DEPLOY_SHA}" >> "$GITHUB_ENV"
+          echo "IMAGE_LATEST=ghcr.io/${REPO_LOWER}:latest" >> "$GITHUB_ENV"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE_SHA }}
+            ${{ env.IMAGE_LATEST }}
+
+      - name: Deploy on VPS
+        uses: appleboy/ssh-action@v1
+        env:
+          DEPLOY_SHA: ${{ env.DEPLOY_SHA }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          envs: DEPLOY_SHA
+          script: |
+            set -euo pipefail
+
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            REPO_LOWER="$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')"
+            IMAGE_SHA="ghcr.io/${REPO_LOWER}:${DEPLOY_SHA}"
+
+            PREV_IMAGE="$(docker inspect --format='{{.Config.Image}}' agent-rekrutacyjny 2>/dev/null || true)"
+
+            docker pull "$IMAGE_SHA"
+            docker network create agent-net 2>/dev/null || true
+            mkdir -p /opt/agent-rekrutacyjny/data /opt/agent-rekrutacyjny/backups
+            chown -R 10001:10001 /opt/agent-rekrutacyjny/data
+            touch /opt/agent-rekrutacyjny/.env
+            chmod 600 /opt/agent-rekrutacyjny/.env
+
+            run_container() {
+              local image="$1"
+              docker rm -f agent-rekrutacyjny 2>/dev/null || true
+              docker run -d \
+                --name agent-rekrutacyjny \
+                --restart unless-stopped \
+                --network agent-net \
+                -p 127.0.0.1:3003:3000 \
+                -v /opt/agent-rekrutacyjny/data:/data \
+                --env-file /opt/agent-rekrutacyjny/.env \
+                --read-only \
+                --tmpfs /tmp \
+                --cap-drop ALL \
+                --security-opt no-new-privileges \
+                --memory 512m \
+                --pids-limit 200 \
+                "$image"
+            }
+
+            check_ready() {
+              if command -v curl >/dev/null 2>&1; then
+                curl -fsS http://127.0.0.1:3003/api/ready >/dev/null 2>&1
+              else
+                wget -qO- http://127.0.0.1:3003/api/ready >/dev/null 2>&1
+              fi
+            }
+
+            run_container "$IMAGE_SHA"
+
+            READY=0
+            for _ in $(seq 1 30); do
+              if check_ready; then
+                READY=1
+                break
+              fi
+              sleep 1
+            done
+
+            if [ "$READY" -eq 1 ]; then
+              echo "Deployment ready: $IMAGE_SHA"
+              docker image prune -f
+              exit 0
+            fi
+
+            echo "Readiness check failed after 30s for $IMAGE_SHA" >&2
+            docker logs --tail 50 agent-rekrutacyjny >&2 || true
+            docker rm -f agent-rekrutacyjny 2>/dev/null || true
+
+            if [ -n "$PREV_IMAGE" ] && [ "$PREV_IMAGE" != "$IMAGE_SHA" ]; then
+              echo "Rolling back to previous image: $PREV_IMAGE" >&2
+              run_container "$PREV_IMAGE"
+            fi
+
+            exit 1

@@ -1,0 +1,289 @@
+[
+  {
+    "id": "profile.summary",
+    "category": "profile",
+    "pl": "Przykładowa treść faktu „profile.summary”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"profile.summary\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "profile.location",
+    "category": "profile",
+    "pl": "Przykładowa treść faktu „profile.location”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"profile.location\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "contact.channels",
+    "category": "contact",
+    "pl": "Przykładowa treść faktu „contact.channels”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"contact.channels\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "availability.notice",
+    "category": "availability",
+    "pl": "Przykładowa treść faktu „availability.notice”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"availability.notice\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "compensation.expectation",
+    "category": "compensation",
+    "pl": "Przykładowa treść faktu „compensation.expectation”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"compensation.expectation\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "workstyle.ai-tools",
+    "category": "work-style",
+    "pl": "Przykładowa treść faktu „workstyle.ai-tools”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"workstyle.ai-tools\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "workstyle.client-contact",
+    "category": "work-style",
+    "pl": "Przykładowa treść faktu „workstyle.client-contact”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"workstyle.client-contact\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "skills.ai-llm",
+    "category": "skills",
+    "pl": "Przykładowa treść faktu „skills.ai-llm”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"skills.ai-llm\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "skills.languages",
+    "category": "skills",
+    "pl": "Przykładowa treść faktu „skills.languages”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"skills.languages\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "skills.backend",
+    "category": "skills",
+    "pl": "Przykładowa treść faktu „skills.backend”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"skills.backend\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "skills.integrations",
+    "category": "skills",
+    "pl": "Przykładowa treść faktu „skills.integrations”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"skills.integrations\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "skills.automation",
+    "category": "skills",
+    "pl": "Przykładowa treść faktu „skills.automation”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"skills.automation\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "skills.frontend",
+    "category": "skills",
+    "pl": "Przykładowa treść faktu „skills.frontend”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"skills.frontend\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "skills.devops",
+    "category": "skills",
+    "pl": "Przykładowa treść faktu „skills.devops”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"skills.devops\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "skills.databases",
+    "category": "skills",
+    "pl": "Przykładowa treść faktu „skills.databases”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"skills.databases\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "skills.quality",
+    "category": "skills",
+    "pl": "Przykładowa treść faktu „skills.quality”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"skills.quality\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "skills.it-infra",
+    "category": "skills",
+    "pl": "Przykładowa treść faktu „skills.it-infra”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"skills.it-infra\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.twojaflota.overview",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.twojaflota.overview”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.twojaflota.overview\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.twojaflota.settlements",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.twojaflota.settlements”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.twojaflota.settlements\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.twojaflota.finance",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.twojaflota.finance”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.twojaflota.finance\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.twojaflota.gps",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.twojaflota.gps”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.twojaflota.gps\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.twojaflota.security",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.twojaflota.security”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.twojaflota.security\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.twojaflota.delivery",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.twojaflota.delivery”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.twojaflota.delivery\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.twojaflota.ai",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.twojaflota.ai”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.twojaflota.ai\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.twojaflota.integrations",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.twojaflota.integrations”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.twojaflota.integrations\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.callcenter",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.callcenter”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.callcenter\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.callcenter.voice",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.callcenter.voice”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.callcenter.voice\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.jarvis",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.jarvis”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.jarvis\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.websites",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.websites”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.websites\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.woocommerce",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.woocommerce”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.woocommerce\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "proj.this-agent",
+    "category": "project",
+    "pl": "Przykładowa treść faktu „proj.this-agent”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"proj.this-agent\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "exp.own-business",
+    "category": "experience",
+    "pl": "Przykładowa treść faktu „exp.own-business”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"exp.own-business\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "exp.exorigo",
+    "category": "experience",
+    "pl": "Przykładowa treść faktu „exp.exorigo”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"exp.exorigo\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "exp.masterpress",
+    "category": "experience",
+    "pl": "Przykładowa treść faktu „exp.masterpress”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"exp.masterpress\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "edu.schools",
+    "category": "education",
+    "pl": "Przykładowa treść faktu „edu.schools”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"edu.schools\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "edu.languages",
+    "category": "education",
+    "pl": "Przykładowa treść faktu „edu.languages”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"edu.languages\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "limit.team-experience",
+    "category": "limitation",
+    "pl": "Przykładowa treść faktu „limit.team-experience”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"limit.team-experience\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "limit.cloud",
+    "category": "limitation",
+    "pl": "Przykładowa treść faktu „limit.cloud”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"limit.cloud\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "limit.ml",
+    "category": "limitation",
+    "pl": "Przykładowa treść faktu „limit.ml”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"limit.ml\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "limit.english",
+    "category": "limitation",
+    "pl": "Przykładowa treść faktu „limit.english”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"limit.english\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  },
+  {
+    "id": "limit.ai-delegation",
+    "category": "limitation",
+    "pl": "Przykładowa treść faktu „limit.ai-delegation”. Prawdziwa baza leży poza repozytorium (FACTS_PATH na serwerze).",
+    "en": "Placeholder text for fact \"limit.ai-delegation\". The real fact base lives outside the repository (FACTS_PATH on the server).",
+    "source": "przykład / example"
+  }
+]

@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        env:
+          ANTHROPIC_API_KEY: build-only-placeholder
+          ANTHROPIC_MODEL: claude-haiku-5-5
+          SESSION_SECRET: "00000000000000000000000000000000"
+          ADMIN_PASSWORD_HASH: "00000000000000000000000000000000:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          PUBLIC_BASE_URL: https://agent.bartoszpaszkowski.pl
+          DB_PATH: ":memory:"
+          DAILY_BUDGET_USD: "2"
+          MODEL_INPUT_USD_PER_MILLION: "1"
+          MODEL_OUTPUT_USD_PER_MILLION: "5"
+          MODEL_CACHE_READ_USD_PER_MILLION: "0.1"
+          MODEL_CACHE_WRITE_USD_PER_MILLION: "1.25"
+        run: npm run build
