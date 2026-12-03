@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { readCookie } from "@/lib/cookies";
+import { readCookie, sessionCookie } from "@/lib/cookies";
 import { ApiError } from "@/lib/errors";
 import { config } from "@/lib/config";
 import { getTokenById } from "./tokens";
@@ -35,6 +35,13 @@ export function verifyAdminSession(value?: string) {
 export function verifyChatSession(value?: string) {
   const subject = verifiedSubject(value);
   return subject?.startsWith("chat:") ? getTokenById(subject.slice(5), "chat") : null;
+}
+
+// Chat sessions last at most 7 days and never outlive the token they were issued for.
+export function chatSessionCookie(token: { id: string; expiresAt: number | null }) {
+  const now = Date.now();
+  const expires = Math.min(token.expiresAt ?? Infinity, now + 7 * 86_400_000);
+  return sessionCookie("bp_chat", signSession(`chat:${token.id}`, expires), (expires - now) / 1000);
 }
 
 export function requireChat(request: Request) {

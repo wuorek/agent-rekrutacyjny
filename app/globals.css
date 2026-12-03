@@ -79,7 +79,9 @@ input, textarea {
 }
 
 textarea { resize: vertical; }
-button {
+button, a.button {
+  display: inline-block;
+  text-decoration: none;
   background: var(--accent);
   color: var(--paper);
   padding: 0.65rem 1.05rem;
@@ -89,7 +91,7 @@ button {
   cursor: pointer;
 }
 
-button:hover { filter: brightness(0.9); }
+button:hover, a.button:hover { filter: brightness(0.9); }
 button:disabled { opacity: 0.58; cursor: default; }
 :focus-visible { outline: 3px solid #a34a24; outline-offset: 3px; }
 .quiet, .languages button { color: var(--accent); background: transparent; border-color: var(--line); }

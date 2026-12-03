@@ -59,5 +59,5 @@ export function useAction() {
 
   const error = !code ? "" : message ? t(message[0], message[1]) :
     t("Operacja nie powiodła się. Spróbuj ponownie.", "The operation failed. Please try again.");
-  return { run, busy, error };
+  return { run, busy, error, code };
 }

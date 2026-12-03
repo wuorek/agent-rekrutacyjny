@@ -22,8 +22,18 @@ it("issues a scoped invitation, redeems it once, accounts for an answer and revo
   const claim = () => redeem(request("/api/auth/invite", "POST", { id, password }));
   const issued = await claim();
   expect(issued.headers.get("cache-control")).toBe("no-store");
-  const { token } = await issued.json();
+  expect(issued.headers.get("set-cookie")).toMatch(/^bp_chat=.+HttpOnly; SameSite=Strict/);
+  const { token, chat } = await issued.json();
+  expect(chat).toBe(true);
   expect((await claim()).status).toBe(401);
+
+  const crossProposal = { ...proposal, label: "Cross-site" };
+  const foreign = await (await invite(request("/api/admin/invites", "POST", crossProposal, admin))).json();
+  const crossSite = await redeem(request("/api/auth/invite", "POST", { id: foreign.id, password: foreign.password }, {
+    origin: "https://attacker.test",
+  }));
+  expect(crossSite.headers.get("set-cookie")).toBeNull();
+  expect((await crossSite.json()).chat).toBe(false);
 
   const askQuestion = () => ask(request("/api/v1/ask", "POST", { question: "Skills?", lang: "en" }, {
     authorization: `Bearer ${token}`,
@@ -37,12 +47,13 @@ it("issues a scoped invitation, redeems it once, accounts for an answer and revo
   const dashboard = await status(request("/api/admin/status", "GET", undefined, admin));
   const overview: AdminOverview = await dashboard.json();
   expect(overview.costUsd).toBeGreaterThan(0);
-  expect(overview.tokens[0]).toMatchObject({ label: "Flow", daily_request_limit: 3, requests: 1 });
+  const flow = overview.tokens.find(item => item.label === "Flow")!;
+  expect(flow).toMatchObject({ label: "Flow", daily_request_limit: 3, requests: 1 });
   expect(overview.messages).toHaveLength(1);
   expect(JSON.stringify(overview)).not.toContain(token);
   expect(JSON.stringify(overview)).not.toContain(password);
 
-  await revoke(request("/api/admin/revoke", "POST", { id: overview.tokens[0].id }, admin));
+  await revoke(request("/api/admin/revoke", "POST", { id: flow.id }, admin));
   expect((await askQuestion()).status).toBe(401);
   const closed = await logout(request("/api/admin/logout", "POST", {}, admin));
   expect(closed.headers.get("set-cookie")).toContain("Max-Age=0");
